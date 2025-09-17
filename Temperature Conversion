@@ -1,0 +1,14 @@
+def conv(t, f): return {
+    'cf': t * 9/5 + 32, 'fc': (t - 32) * 5/9,
+    'ck': t + 273.15, 'kc': t - 273.15,
+    'fk': (t - 32) * 5/9 + 273.15, 'kf': (t - 273.15) * 9/5 + 32
+}[f]
+
+print("1=°C→°F 2=°F→°C 3=°C→K 4=K→°C 5=°F→K 6=K→°F")
+c = input("Pick (1-6): ")
+m = {'1':'cf','2':'fc','3':'ck','4':'kc','5':'fk','6':'kf'}
+if c in m:
+    t = float(input("Enter temperature: "))
+    print("Converted:", round(conv(t, m[c]), 2))
+else:
+    print("Invalid.")
